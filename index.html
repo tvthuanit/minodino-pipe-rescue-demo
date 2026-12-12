@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="vi" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f6ef">
+  <title>MinoDino: Pipe Rescue</title>
+  <link rel="icon" type="image/png" href="./assets/mino_dino_welcome_01-rB9KDcGn.png">
+  <script type="module" crossorigin src="./assets/index-p9HVJdDQ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DeY-TsxC.css">
+</head>
+<body>
+<main class="app">
+  <header class="app-header">
+    <a id="brandHome" class="brand" href="#levelSection" aria-label="MinoDino Pipe Rescue">
+      <img class="brand-mark" src="./assets/minodino_header_02-Dto2HPWW.webp" alt="" width="160" height="160" decoding="async">
+      <span class="brand-wordmark"><strong>mino<span>dino</span></strong><small>PIPE RESCUE</small></span>
+    </a>
+    <div class="header-actions">
+      <button id="chooseLevels" class="icon-button" data-i18n-aria-label="menu.home" aria-label="Trang chủ" aria-controls="levelSection"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg></button>
+      <button id="sound" class="icon-button" aria-label="Tắt âm thanh">🔊</button>
+      <details id="settings" class="settings">
+        <summary id="settingsToggle" class="icon-button" aria-label="Cài đặt" data-i18n-aria-label="settings.title"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3-1 3-3 1-2 4 2 2v4l4 2 3-1 3 1 4-2v-4l2-2-2-4-3-1-1-3Z"/><circle cx="12" cy="12" r="3"/></svg></summary>
+        <div class="settings-panel">
+          <label class="language-control"><span data-i18n="language.label">Ngôn ngữ</span>
+            <select id="language" aria-label="Ngôn ngữ" data-i18n-aria-label="language.label">
+              <option value="vi" lang="vi">Tiếng Việt</option><option value="en" lang="en">English</option>
+            </select>
+          </label>
+          <label class="challenge-choice"><input id="musicEnabled" type="checkbox" aria-describedby="musicStatus"><span data-i18n="music.label">Nhạc nền</span></label>
+          <label class="music-volume"><span data-i18n="music.volume">Âm lượng nhạc</span><input id="musicVolume" type="range" min="0" max="30" step="1" value="10"></label>
+          <p id="musicStatus" class="challenge-help" role="status"></p>
+          <label class="challenge-choice"><input id="timedMode" type="checkbox" aria-describedby="timerModeHelp"><span data-i18n="timer.mode">Thử thách thời gian</span></label>
+          <p id="timerModeHelp" class="challenge-help" data-i18n="timer.modeHelp">Đổi chế độ sẽ bắt đầu lại màn. Hết giờ phải thử lại.</p>
+          <label class="challenge-choice"><input id="analyticsEnabled" type="checkbox" aria-describedby="analyticsPrivacy"><span data-i18n="analytics.enable">Lưu thống kê trên thiết bị</span></label>
+          <p id="analyticsPrivacy" class="challenge-help" data-i18n="analytics.privacy">Lựa chọn này chỉ lưu thống kê trên máy. Chia sẻ ra ngoài là lựa chọn riêng bên dưới; có thể tắt hoặc xóa.</p>
+          <p id="analyticsStatus" class="challenge-help" role="status"></p>
+          <div id="remoteAnalyticsControl" hidden>
+            <label class="challenge-choice"><input id="remoteAnalyticsEnabled" type="checkbox" aria-describedby="remoteAnalyticsNotice"><span data-i18n="remote.enable">Chia sẻ thống kê với GameAnalytics</span></label>
+            <p id="remoteAnalyticsNotice" class="challenge-help" data-i18n="remote.notice">Tùy chọn riêng. Bật thống kê trên máy trước. Từ lượt chơi tiếp theo, gửi kết quả màn, thao tác và thời gian tới GameAnalytics; SDK có thể dùng mã trình duyệt và thông tin thiết bị. Tắt để dừng gửi tiếp.</p>
+            <a class="challenge-help" href="https://www.gameanalytics.com/trust/privacy-notice" target="_blank" rel="noopener noreferrer" data-i18n="remote.policy">Chính sách dữ liệu GameAnalytics</a>
+          </div>
+          <button id="resetProgress" class="danger-button" data-i18n="progress.reset">Xóa tiến độ</button>
+        </div>
+      </details>
+    </div>
+  </header>
+  <p id="cloudSaveStatus" class="save-status" role="status" hidden><span id="cloudSaveText"></span> <button id="cloudSaveRetry" data-i18n="cloud.retry" hidden>Retry save</button></p>
+  <p id="saveStatus" class="save-status" role="status" aria-live="polite" hidden></p>
+  <div class="game-layout">
+    <section id="playCard" class="play-card" aria-labelledby="levelTitle" tabindex="-1">
+      <div class="hero accessible-copy">
+        <div class="hero-copy">
+          <p id="chapter" class="eyebrow">PHẦN 1 · LÀM QUEN</p>
+          <h1 id="levelTitle">Giúp Dino có nước!</h1>
+          <p id="description">Nối đúng đường ống, nước sẽ tự chảy đến cây xanh.</p>
+        </div>
+        <div class="buddy-group">
+          <div id="buddyScene" class="hero-characters buddy-scene" role="img" aria-label="Mino và Dino cùng chăm vườn" data-i18n-aria-label="buddy.label">
+            <span class="buddy-ground" aria-hidden="true"></span>
+            <img class="buddy-pair" src="./assets/mino_dino_welcome_01-rB9KDcGn.png" alt="" aria-hidden="true" width="512" height="371" decoding="async">
+            <span class="reaction-pair" aria-hidden="true"></span>
+            <span class="buddy-link" aria-hidden="true">♥</span>
+          </div>
+          <p id="buddyCaption" class="buddy-caption"></p>
+        </div>
+      </div>
+      <p id="testSession" class="test-session" data-i18n="testing.badge" hidden>Thử màn · Không lưu tiến độ</p>
+      <div class="hud" aria-label="Tiến độ màn chơi" data-i18n-aria-label="hud.label">
+        <div class="pill level-pill"><span id="levelNum" class="accessible-copy">Màn 1 / 120</span><span id="levelValue" aria-hidden="true"></span></div>
+        <div class="pill"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg><span id="moveCount" class="accessible-copy">0 lượt xoay</span><span id="moveValue" aria-hidden="true"></span></div>
+        <div class="pill"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 3 6 6 1-4.5 4.5 1 6L12 18l-5.5 2.5 1-6L3 10l6-1Z"/></svg><span id="starsTotal" class="accessible-copy">0 sao</span><span id="starValue" aria-hidden="true"></span></div>
+      </div>
+      <div id="challengeTimer" class="challenge-timer" role="timer" aria-live="off" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 5v8l4 2"/></svg><span class="accessible-copy" data-i18n="timer.label">Thời gian</span><strong id="timeLeft"></strong><small id="timerHint" class="accessible-copy"></small><span id="spreadTime" aria-hidden="true" hidden></span></div>
+      <div id="gardenProgress" class="garden-progress" hidden><span id="gardenProgressText"></span><progress id="gardenProgressMeter" max="20" value="0" aria-labelledby="gardenProgressText"></progress></div>
+      <div class="board-wrap">
+        <div id="board" class="board" role="group" aria-label="Bảng trò chơi đường ống" data-i18n-aria-label="board.label" aria-describedby="boardHelp"></div>
+        <div class="legend"><span data-i18n="legend.source">💧 Nguồn</span><span id="legendTarget" data-i18n="legend.target">🌱 Cây</span><span data-i18n="legend.rotate">👆 Chạm để xoay</span></div>
+      </div>
+
+
+      <p id="rescueSummary" class="objective-status" hidden>
+          <img src="./assets/dino_idle_01-oOZa0Bkt.png" alt="" width="1254" height="1254" aria-hidden="true">
+          <span id="rescueSummaryText" class="accessible-copy"></span><span id="rescueTasks" aria-hidden="true"></span>
+      </p>
+
+      <div id="waterPanel" class="water-stock" hidden>
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0c0-4-5-9-7-13Z"/></svg><strong id="waterStock" class="accessible-copy"></strong><strong id="waterValue" aria-hidden="true"></strong><meter id="waterMeter" min="0" max="1" value="1" aria-labelledby="waterStock"></meter>
+      </div>
+      <button id="showFailure" class="secondary failure-reopen" data-i18n="failure.reopen" hidden></button>
+      <p id="message" class="message" role="status" aria-live="polite">Xoay ống nối nguồn với cây.</p>
+      <div id="coachSlot" class="coach-slot"><aside id="coachTip" class="coach-tip" aria-labelledby="coachText" hidden>
+        <span id="coachVisual" class="coach-visual" aria-hidden="true"></span>
+        <span id="coachStep" class="coach-step" aria-hidden="true" hidden></span>
+        <p id="coachText" class="accessible-copy"></p>
+        <span id="coachDetail" class="guide-accessible" aria-live="polite" aria-atomic="true"></span>
+        <button id="coachDismiss" class="quiet-button" data-i18n="coach.dismiss">Đã hiểu</button>
+      </aside></div>
+      <div class="controls" aria-label="Thao tác chơi" data-i18n-aria-label="controls.label">
+        <button id="openValve" class="primary" aria-pressed="false" hidden></button>
+        <button id="hint" class="secondary"></button>
+        <button id="restart" class="secondary"></button>
+      </div>
+      <details class="rules-panel">
+        <summary data-i18n="help.title">Cách chơi</summary>
+        <p id="boardHelp" data-i18n="help.input">Chạm hoặc bấm ống để xoay. Dùng phím mũi tên để chuyển ô, Enter hoặc Space để xoay.</p>
+        <p id="waterRules" class="water-rules" hidden></p>
+      </details>
+    </section>
+    <aside class="game-sidebar">
+      <section id="menuBrand" class="menu-brand accessible-copy" aria-labelledby="menuTitle">
+        <div class="menu-brand-copy"><h1 id="menuTitle">MinoDino<span>Pipe Rescue</span></h1><p class="accessible-copy" data-i18n="menu.welcome">Cùng Mino và Dino cứu khu vườn!</p></div>
+      </section>
+      <div id="journeyLaunch" class="journey-launch">
+        <div id="journeyCompanions" class="menu-mascots journey-companions" role="img" aria-label="Mino và Dino cùng chăm vườn">
+          <img src="./assets/mino_dino_welcome_01-rB9KDcGn.png" alt="" width="512" height="371" decoding="async">
+          <span class="reaction-pair" aria-hidden="true"></span>
+        </div>
+        <button id="resumeGame" class="primary menu-resume menu-play" aria-label="Bắt đầu chơi"></button>
+      </div>
+      <details id="levelSection" class="level-section" open>
+        <summary id="completedSummary" class="section-title" aria-label="Các màn đã hoàn thành"><span aria-hidden="true">🏆</span><span id="completedCount" aria-hidden="true">0</span><span id="progress" class="accessible-copy">0/120 hoàn thành</span></summary>
+        <div class="level-content">
+          <button id="pipeWorkshop" class="secondary menu-resume" data-i18n="outlet.workshop">🔧 Xưởng ống · thử nhánh &amp; nắp</button>
+          <details class="menu-info">
+            <summary data-i18n="help.title">Cách chơi</summary>
+            <p data-i18n="help.input">Chạm hoặc bấm ống để xoay. Dùng phím mũi tên để chuyển ô, Enter hoặc Space để xoay.</p>
+            <p data-i18n="menu.waterHelp">Phần 1–2: nối đúng thì nước tự chảy. Từ Phần 3: sắp ống trước, rồi chạm nguồn để mở hoặc đóng van.</p>
+            <p id="menuSpreadRules" hidden></p>
+          </details>
+          <nav id="partPicker" class="part-picker" aria-label="Chọn phần" data-i18n-aria-label="levels.parts"></nav>
+          <div id="journeyScroll" class="journey-scroll" role="region" tabindex="0" data-i18n-aria-label="journey.map">
+          <div class="journey-map">
+            <div id="journeyPath" class="journey-path" aria-hidden="true"></div>
+            <div id="levelList" class="level-list"></div>
+          </div>
+          </div>
+          <details class="testing-panel">
+            <summary data-i18n="testing.title">Thử các màn mới</summary>
+            <button id="testMode" class="testing-toggle" aria-pressed="false" aria-describedby="testNotice" data-i18n="testing.enter">Thử màn: mở tất cả 120 màn</button>
+            <p id="testNotice" class="testing-notice" data-i18n="testing.notice" role="status" hidden>Đang thử màn: chọn bất kỳ màn nào. Kết quả không ghi sao hay thay đổi tiến độ chính. Thoát sẽ về màn trước khi thử.</p>
+            <details id="analyticsPanel" class="analytics-panel">
+              <summary data-i18n="analytics.title">Báo cáo chơi trên thiết bị</summary>
+              <p data-i18n="analytics.scope">Chỉ gồm lượt chơi khi đã bật thống kê; không gồm chế độ Thử màn. Trạng thái chia sẻ hiển thị bên dưới.</p>
+              <p id="remoteAnalyticsStatus" role="status"></p>
+              <div class="analytics-table-wrap"><table><caption data-i18n="analytics.caption">Theo màn và chế độ</caption><thead><tr><th data-i18n="analytics.level">Màn</th><th data-i18n="analytics.starts">Lượt</th><th data-i18n="analytics.wins">Thắng</th><th data-i18n="analytics.fails">Thua</th><th data-i18n="analytics.hints">Gợi ý</th><th data-i18n="analytics.seconds">Giây</th></tr></thead><tbody id="analyticsRows"></tbody></table></div>
+              <div class="analytics-actions"><button id="analyticsRefresh" class="quiet-button" data-i18n="analytics.refresh">Làm mới</button><button id="analyticsExport" class="quiet-button" data-i18n="analytics.export">Hiện JSON để sao chép</button><button id="analyticsClear" class="danger-button" data-i18n="analytics.clear">Xóa thống kê</button></div>
+              <textarea id="analyticsJson" rows="8" readonly hidden data-i18n-aria-label="analytics.json" aria-label="Báo cáo JSON"></textarea>
+            </details>
+          </details>
+        </div>
+      </details>
+    </aside>
+  </div>
+  <footer data-i18n="footer">Made for MinoDino · HTML5 · Chơi trên điện thoại và máy tính</footer>
+</main>
+<div id="outletDialog" class="outlet-popover" role="dialog" aria-modal="false" aria-labelledby="outletTitle" aria-describedby="outletHelp" hidden>
+  <section id="outletPanel" class="outlet-panel" hidden>
+    <div class="outlet-heading"><strong id="outletTitle"></strong><button id="outletClose" class="secondary" data-i18n-aria-label="outlet.done" aria-label="Xong"><svg class="outlet-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div>
+    <p id="outletHelp"></p>
+    <div class="outlet-compass">
+      <div id="outletButtons" class="outlet-buttons"></div>
+      <button id="outletRotate" class="secondary" data-i18n-aria-label="outlet.rotate" aria-label="Xoay ống"><svg class="outlet-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 8A8 8 0 1 0 20 15M19 3V8H14"/></svg></button>
+    </div>
+    <button id="outletDone" class="primary" data-i18n="outlet.done" hidden>Xong</button>
+  </section>
+</div>
+<dialog id="winDialog" aria-labelledby="winTitle" aria-describedby="winDescription">
+  <div class="modal">
+    <div id="winGarden" class="win-garden" aria-hidden="true"><div id="partUnlock" class="part-unlock" aria-hidden="true" hidden></div><svg class="celebration-water" viewBox="0 0 100 100">
+      <path class="celebration-stream" d="M44 64 Q46 68 48 72"/>
+      <path class="celebration-glint" d="M44 64 Q46 68 48 72"/>
+      <g class="celebration-drops"><circle class="celebration-drop" r=".7"/><circle class="celebration-drop" r=".55"/><circle class="celebration-drop" r=".65"/></g>
+      <g class="celebration-splash"><circle cx="46" cy="72" r=".6"/><circle cx="50" cy="73" r=".5"/></g>
+    </svg></div>
+    <h2 id="winTitle" data-i18n="win.title">Giỏi quá!</h2>
+    <p class="accessible-copy" id="winDescription" data-i18n="win.description">Dino đã có nước tưới cây!</p>
+    <div id="introReward" class="intro-reward" role="img" hidden><span id="introRewardCount" class="reward-count" aria-hidden="true"></span><span id="introRewardFlowers" class="reward-flowers" aria-hidden="true"></span></div>
+    <div class="win-stars" id="winStars">⭐⭐⭐</div><p id="winMoves"></p>
+    <div class="modal-actions win-actions"><button id="nextLevel" class="primary" data-i18n="next.level">Màn tiếp theo →</button><button id="replay" class="secondary" data-i18n="replay.button">Chơi lại</button><button id="winSelect" class="secondary" data-i18n="levels.title">Chọn màn chơi</button></div>
+  </div>
+</dialog>
+
+<dialog id="failDialog" aria-labelledby="failTitle" aria-describedby="failReason">
+  <div class="modal failure-modal">
+    <div id="failGarden" class="failure-garden" aria-hidden="true"></div>
+    <h2 id="failTitle" data-i18n="mission.failTitle">Nhiệm vụ thất bại</h2>
+    <div id="failVisual" class="failure-visual" aria-hidden="true"></div>
+    <p id="failCaption" class="failure-caption"></p>
+    <p id="failReason" class="accessible-copy"></p>
+    <button id="failInspect" class="quiet-button" data-i18n="mission.inspect">Xem đường nước</button>
+    <div class="modal-actions"><button id="retry" class="primary" data-i18n="mission.retry">Thử lại nhiệm vụ</button><button id="failSelect" class="secondary" data-i18n="mission.select">Chọn màn chơi</button></div>
+  </div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,9 @@
+MinoDino Pipe Rescue — third-party music notice
+
+Magic Puzzle In-Game 1 by MintoDog
+CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+Source: https://opengameart.org/content/magic-puzzle-in-game-1
+Original MP3, renamed magic_puzzle_loop_01.mp3; no audio edits.
+Source/license checked 2026-11-20.
+
+This notice covers the bundled music, not the separate game artwork.
